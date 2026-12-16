@@ -1,90 +1,18 @@
 import React from 'react';
 
 export default function AboutPage() {
-  const teamMembers = [
-    {
-      id: 1,
-      name: "Rajesh Kumar",
-      position: "Founder & CEO",
-      image: "/nimko-1.jpg",
-      description: "With over 20 years of experience in the food industry, Rajesh founded Ideal Nimko with a vision to bring authentic Indian flavors to every household.",
-      expertise: ["Business Strategy", "Quality Control", "Traditional Recipes"]
-    },
-    {
-      id: 2,
-      name: "Priya Sharma",
-      position: "Head of Operations",
-      image: "/nimko-2.jpg",
-      description: "Priya ensures that our production processes maintain the highest standards while scaling our operations efficiently.",
-      expertise: ["Operations Management", "Supply Chain", "Quality Assurance"]
-    },
-    {
-      id: 3,
-      name: "Amit Patel",
-      position: "Master Chef",
-      image: "/nimko-3.jpg",
-      description: "Amit brings traditional family recipes passed down through generations, ensuring authentic taste in every product.",
-      expertise: ["Recipe Development", "Food Safety", "Traditional Cooking"]
-    },
-    {
-      id: 4,
-      name: "Sneha Gupta",
-      position: "Marketing Director",
-      image: "/nimko-1.jpg",
-      description: "Sneha leads our marketing efforts to connect with customers and build the Ideal Nimko brand across India.",
-      expertise: ["Digital Marketing", "Brand Management", "Customer Relations"]
-    },
-    {
-      id: 5,
-      name: "Vikram Singh",
-      position: "Sales Manager",
-      image: "/nimko-2.jpg",
-      description: "Vikram manages our sales network and ensures our products reach every corner of the country.",
-      expertise: ["Sales Strategy", "Distribution", "Retail Management"]
-    },
-    {
-      id: 6,
-      name: "Anita Joshi",
-      position: "Quality Assurance Manager",
-      image: "/nimko-3.jpg",
-      description: "Anita oversees quality control processes to ensure every product meets our high standards before reaching customers.",
-      expertise: ["Quality Control", "Food Safety", "Testing & Analysis"]
-    }
-  ];
-
-  const milestones = [
-    {
-      year: "2004",
-      title: "Company Founded",
-      description: "Started as a small family business with traditional recipes"
-    },
-    {
-      year: "2010",
-      title: "First Factory",
-      description: "Established our first production facility in Mumbai"
-    },
-    {
-      year: "2015",
-      title: "National Expansion",
-      description: "Expanded operations to 5 major cities across India"
-    },
-    {
-      year: "2020",
-      title: "Digital Transformation",
-      description: "Launched online platform and digital ordering system"
-    },
-    {
-      year: "2024",
-      title: "Premium Brand",
-      description: "Recognized as a premium namkeen brand with nationwide presence"
-    }
+  const nutrition = [
+    { parameter: "Energy", per100g: "496.71 Kcal", perServing: "49.6 Kcal" },
+    { parameter: "Carbohydrates (g)", per100g: "48.02", perServing: "4.8" },
+    { parameter: "Fat (g)", per100g: "25.75", perServing: "2.57" },
+    { parameter: "Protein (g)", per100g: "18.22", perServing: "1.82" }
   ];
 
   const values = [
     {
       icon: "🏺",
       title: "Traditional Heritage",
-      description: "We preserve and honor traditional Indian recipes passed down through generations"
+      description: "We preserve and honor traditional Pakistani recipes passed down through generations"
     },
     {
       icon: "⭐",
@@ -92,9 +20,9 @@ export default function AboutPage() {
       description: "Every product undergoes rigorous quality checks to ensure the highest standards"
     },
     {
-      icon: "🌱",
-      title: "Natural Ingredients",
-      description: "We use only the finest natural ingredients without artificial preservatives"
+      icon: "🛡️",
+      title: "Hygienically Packed",
+      description: "Every pack is sealed hygienically to keep our nimko fresh and crunchy"
     },
     {
       icon: "❤️",
@@ -120,10 +48,10 @@ export default function AboutPage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="animate-fade-in-up">
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              About Ideal Nimko
+              About Salt Snacks
             </h1>
             <p className="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto">
-              Crafting authentic Indian flavors with traditional recipes and modern quality standards
+              Crafting authentic Pakistani flavors with traditional recipes and modern quality standards
             </p>
           </div>
         </div>
@@ -137,10 +65,10 @@ export default function AboutPage() {
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
               <div className="w-24 h-1 bg-yellow-500 rounded-full mb-6"></div>
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Founded in 2004, Ideal Nimko began as a small family business with a simple mission: 
-                to bring authentic Indian namkeen and snacks to every household. What started as 
-                traditional recipes passed down through generations has now grown into a trusted 
-                brand serving customers across India.
+                Salt Snacks is a Pakistani snacks brand based in New Latifabad, Multan,
+                with a simple mission: to bring authentic Pakistani nimko and snacks to every household.
+                Our signature product, Mann-o-Salva, is a premium nimko mix made with traditional recipes
+                and quality ingredients.
               </p>
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
                 Our journey has been driven by a commitment to quality, authenticity, and customer 
@@ -188,85 +116,74 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Mann-o-Salva Spotlight */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4 animate-fade-in-up">Our Journey</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4 animate-fade-in-up">Mann-o-Salva™</h2>
             <div className="w-24 h-1 bg-yellow-500 mx-auto rounded-full animate-fade-in-up" style={{ animationDelay: '0.3s' }}></div>
-          </div>
-          
-          <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-yellow-500"></div>
-            {milestones.map((milestone, index) => (
-              <div 
-                key={index}
-                className={`relative flex items-center mb-12 animate-fade-in-up`}
-                style={{ animationDelay: `${index * 0.2}s` }}
-              >
-                <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 ml-auto'}`}>
-                  <div className="bg-white p-6 rounded-lg shadow-md">
-                    <div className="text-2xl font-bold text-yellow-600 mb-2">{milestone.year}</div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{milestone.title}</h3>
-                    <p className="text-gray-600">{milestone.description}</p>
-                  </div>
-                </div>
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-yellow-500 rounded-full border-4 border-white shadow-lg"></div>
-                <div className={`w-1/2 ${index % 2 === 0 ? 'pl-8' : 'pr-8'}`}></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4 animate-fade-in-up">Meet Our Team</h2>
-            <div className="w-24 h-1 bg-yellow-500 mx-auto rounded-full animate-fade-in-up" style={{ animationDelay: '0.3s' }}></div>
-            <p className="text-lg text-gray-600 mt-6 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-              Our dedicated team of professionals works tirelessly to bring you the best quality products and service.
+            <p className="text-lg text-gray-600 mt-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              Premium Nimko &amp; Snacks: available in Rs. 20 and Rs. 50 packs
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
-              <div 
-                key={member.id}
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="relative">
-                  <img 
-                    src={member.image} 
-                    alt={member.name}
-                    className="w-full h-64 object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-xl font-semibold">{member.name}</h3>
-                    <p className="text-yellow-300">{member.position}</p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-gray-600 mb-4 leading-relaxed">{member.description}</p>
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-gray-900">Expertise:</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {member.expertise.map((skill, skillIndex) => (
-                        <span 
-                          key={skillIndex}
-                          className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
-                        >
-                          {skill}
-                        </span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="animate-fade-in-up">
+              <img
+                src="/mann-o-salva-pack.jpg"
+                alt="Mann-o-Salva Premium Nimko & Snacks pack by Salt Snacks"
+                className="w-full rounded-lg shadow-xl"
+              />
+            </div>
+
+            <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Ingredients</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Gram Flour, Palm Oil (non hydrogenated), Peanut, Chickpeas, Gram Pulse, Brown Lentil,
+                  Raisins, White Salt, Black Salt, Red Chilli Powder, Garlic Powder, Acidity Regulator (E 330)
+                </p>
+                <p className="text-sm font-semibold text-red-700 mt-3">
+                  Allergen Warning: This product contains peanut.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Nutritional Information</h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border border-gray-200 rounded-lg">
+                    <thead className="bg-yellow-50">
+                      <tr>
+                        <th className="px-4 py-2 text-sm font-semibold text-gray-900">Parameter</th>
+                        <th className="px-4 py-2 text-sm font-semibold text-gray-900">Per 100g</th>
+                        <th className="px-4 py-2 text-sm font-semibold text-gray-900">Per 10g Serving</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {nutrition.map((row) => (
+                        <tr key={row.parameter} className="border-t border-gray-200">
+                          <td className="px-4 py-2 text-gray-700">{row.parameter}</td>
+                          <td className="px-4 py-2 text-gray-700">{row.per100g}</td>
+                          <td className="px-4 py-2 text-gray-700">{row.perServing}</td>
+                        </tr>
                       ))}
-                    </div>
-                  </div>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            ))}
+
+              <div className="flex flex-wrap gap-2">
+                {["Hygienically Packed", "Halal", "Pakistan Standards"].map((badge) => (
+                  <span key={badge} className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
+              <p className="text-gray-600 text-sm">
+                Store in a cool &amp; dry place, away from sunlight.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -277,14 +194,14 @@ export default function AboutPage() {
           <div className="animate-fade-in-up">
             <h2 className="text-3xl font-bold text-white mb-6">Our Mission</h2>
             <p className="text-xl text-white max-w-4xl mx-auto leading-relaxed">
-              "To preserve and share the authentic flavors of India through traditional recipes, 
+              "To preserve and share the authentic flavors of Pakistan through traditional recipes, 
               while maintaining the highest standards of quality and customer satisfaction. We are 
               committed to bringing families together through the joy of delicious, wholesome snacks 
               that celebrate our rich culinary heritage."
             </p>
             <div className="mt-8">
               <div className="inline-block bg-white text-yellow-600 px-8 py-3 rounded-lg text-lg font-semibold">
-                - The Ideal Nimko Family
+                - The Salt Snacks Family
               </div>
             </div>
           </div>

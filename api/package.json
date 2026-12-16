@@ -1,7 +1,7 @@
 {
   "name": "ideal-nimko-backend",
   "version": "1.0.0",
-  "description": "Backend for Ideal Nimko e-commerce website",
+  "description": "Backend for Salt Snacks e-commerce website",
   "main": "server.js",
   "type": "module",
   "scripts": {

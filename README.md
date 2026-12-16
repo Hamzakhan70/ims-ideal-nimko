@@ -1,4 +1,4 @@
-# IMS Ideal Nimko
+# IMS Salt Snacks
 
 Inventory and order management application with:
 - `app` (React + Vite frontend)

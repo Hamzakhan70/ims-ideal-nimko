@@ -14,7 +14,7 @@ export default function ProductsPage() {
         const response = await getProducts();
         
         // Handle both direct array and wrapped response
-        const productsData = response.products || response;
+        const productsData = (response.products || response).filter(product => product.showOnWebsite !== false);
         setProducts(productsData);
         
         // Extract unique categories
@@ -39,7 +39,7 @@ export default function ProductsPage() {
       id: product._id,
       name: product.name,
       price: product.price,
-      imageURL: product.imageURL,
+      imageURL: product.websiteImageURL || product.imageURL,
       stock: product.stock
     });
   };
@@ -104,7 +104,7 @@ export default function ProductsPage() {
               >
                 <div className="relative">
                   <img 
-                    src={product.imageURL} 
+                    src={product.websiteImageURL || product.imageURL} 
                     alt={product.name}
                     className="w-full h-48 object-cover"
                   />

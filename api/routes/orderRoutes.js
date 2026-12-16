@@ -18,7 +18,7 @@ const createOrderNotification = async (order) => {
       const notification = new Notification({
         type: 'order',
         title: 'New Order Received',
-        message: `New order #${order._id.toString().slice(-8)} from ${order.customerName} for ₹${order.totalAmount}`,
+        message: `New order #${order._id.toString().slice(-8)} from ${order.customerName} for PKR ${order.totalAmount}`,
         relatedEntity: order._id,
         relatedEntityType: 'Order',
         targetUsers: adminUsers.map(user => user._id),

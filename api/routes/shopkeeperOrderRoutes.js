@@ -22,7 +22,7 @@ const createShopkeeperOrderNotification = async (order) => {
       const notification = new Notification({
         type: 'order',
         title: 'New Shopkeeper Order',
-        message: `New order #${order._id.toString().slice(-8)} from ${order.shopkeeper?.name || 'Shopkeeper'} for ₹${order.totalAmount} (${paymentStatusText})`,
+        message: `New order #${order._id.toString().slice(-8)} from ${order.shopkeeper?.name || 'Shopkeeper'} for PKR ${order.totalAmount} (${paymentStatusText})`,
         relatedEntity: order._id,
         relatedEntityType: 'ShopkeeperOrder',
         targetUsers: adminUsers.map(user => user._id),

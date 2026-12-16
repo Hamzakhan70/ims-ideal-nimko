@@ -1,7 +1,7 @@
 {
   "name": "ideal-nimko-netlify-functions",
   "version": "1.0.0",
-  "description": "Netlify Functions for Ideal Nimko API",
+  "description": "Netlify Functions for Salt Snacks API",
   "type": "module",
   "dependencies": {
     "mongodb": "^6.20.0",

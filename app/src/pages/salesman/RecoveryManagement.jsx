@@ -283,7 +283,7 @@ export default function RecoveryManagement() {
         </head>
         <body>
           <div class="header">
-            <h1>Ideal Nimko Ltd.</h1>
+            <h1>Salt Snacks</h1>
             <p>Recovery Receipt</p>
             <div class="shop-name">For: ${lastRecovery.shopkeeper?.name || 'Shopkeeper'}</div>
           </div>
@@ -937,7 +937,7 @@ export default function RecoveryManagement() {
             
             <div id="recovery-receipt-content">
               <div className="header">
-                <h1 className="text-xl sm:text-2xl font-bold">Ideal Nimko Ltd.</h1>
+                <h1 className="text-xl sm:text-2xl font-bold">Salt Snacks</h1>
                 <p>Recovery Receipt</p>
               </div>
               

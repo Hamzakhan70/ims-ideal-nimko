@@ -620,7 +620,7 @@ export default function SalesmanOrderPlacement() {
         const shopName = order.shopkeeper?.shopName || order.shopkeeper?.name || 'Shop';
         const salesmanName = order.placedBySalesman?.name || order.salesman?.name || 'N/A';
         const lines = [
-            'Ideal Nimko Ltd.',
+            'Salt Snacks',
             'Order Receipt',
             `For: ${shopName}`,
             '',
@@ -1007,7 +1007,7 @@ export default function SalesmanOrderPlacement() {
 
                             <div id="receipt-content" className="receipt-compact">
                                 <div className="receipt-compact-header">
-                                    <h3>Ideal Nimko Ltd.</h3>
+                                    <h3>Salt Snacks</h3>
                                     <p>Order Receipt</p>
                                     <p className="receipt-compact-shop">For: {lastOrder.shopkeeper ?. shopName || lastOrder.shopkeeper ?. name || 'Shop'}</p>
                                 </div>

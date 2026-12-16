@@ -19,7 +19,7 @@ export const handler = async (event, context) => {
     body: JSON.stringify({
       status: 'OK',
       timestamp: new Date().toISOString(),
-      service: 'Ideal Nimko API'
+      service: 'Salt Snacks API'
     }),
   };
 };

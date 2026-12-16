@@ -15,21 +15,29 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">Address</h3>
                 <p className="text-gray-600">
-                  123 Snack Street<br />
-                  Food District<br />
-                  Mumbai, Maharashtra 400001<br />
-                  India
+                  Salt Snacks<br />
+                  New Latifabad<br />
+                  Multan, Pakistan
                 </p>
               </div>
               
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                <p className="text-gray-600">+91 98765 43210</p>
+                <p className="text-gray-600">+92 305 2602180</p>
               </div>
               
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                <p className="text-gray-600">info@idealnimko.com</p>
+                <p className="text-gray-600">saltfoodspk@gmail.com</p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-2">Website</h3>
+                <p className="text-gray-600">
+                  <a href="https://www.saltsnacks.com" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-600">
+                    www.saltsnacks.com
+                  </a>
+                </p>
               </div>
               
               <div>
@@ -104,12 +112,12 @@ export default function ContactPage() {
         
         {/* About Section */}
         <div className="mt-12 bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">About Ideal Nimko</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-6">About Salt Snacks</h2>
           <p className="text-gray-600 leading-relaxed">
-            Ideal Nimko Ltd. is a premium snacks company specializing in traditional Indian namkeen and sweets. 
-            We have been serving customers with authentic flavors and high-quality ingredients for over two decades. 
-            Our products are made using traditional recipes passed down through generations, ensuring that every bite 
-            brings you the authentic taste of India.
+            Salt Snacks is a premium snacks brand specializing in traditional Pakistani nimko and snacks,
+            based in New Latifabad, Multan. Our signature Mann-o-Salva Premium Nimko &amp; Snacks
+            is made using traditional recipes and quality ingredients, and hygienically packed so that every bite
+            brings you the authentic taste of Pakistan.
           </p>
         </div>
       </div>

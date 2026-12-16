@@ -4,7 +4,7 @@ import Product from "./models/project.js";
 const sampleProducts = [
   {
     name: "Classic Namkeen Mix",
-    description: "A delightful blend of traditional Indian namkeen with peanuts, chana, and spices",
+    description: "A delightful blend of traditional Pakistani nimko with peanuts, chana, and spices",
     category: "Namkeen",
     price: 120,
     imageURL: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",

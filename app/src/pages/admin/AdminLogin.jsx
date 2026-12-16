@@ -46,7 +46,7 @@ export default function AdminLogin() {
             Admin Login
           </h2>
           <p className="mt-2 text-center text-sm text-yellow-100">
-            Ideal Nimko Admin Panel
+            Salt Snacks Admin Panel
           </p>
         </div>
         

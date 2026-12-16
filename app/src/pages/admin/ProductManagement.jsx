@@ -28,6 +28,8 @@ export default function ProductManagement() {
         imageURL: '',
         stock: '',
         featured: false,
+        showOnWebsite: true,
+        websiteImageURL: '',
         productLinks: [],
         additionalImages: []
     });
@@ -190,6 +192,8 @@ export default function ProductManagement() {
             imageURL: product.imageURL,
             stock: product.stock,
             featured: product.featured,
+            showOnWebsite: product.showOnWebsite !== false,
+            websiteImageURL: product.websiteImageURL || '',
             productLinks: product.productLinks || [],
             additionalImages: product.additionalImages || []
         });
@@ -222,6 +226,8 @@ export default function ProductManagement() {
             imageURL: '',
             stock: '',
             featured: false,
+            showOnWebsite: true,
+            websiteImageURL: '',
             productLinks: [],
             additionalImages: []
         });
@@ -300,6 +306,40 @@ export default function ProductManagement() {
             }
         } finally {
             setUploadingImages(false);
+        }
+    };
+
+    // Clean image shown only on the public website (inventory keeps its own photos)
+    const handleWebsiteImageUpload = async (event) => {
+        const file = event.target.files[0];
+        if (! file)
+            return;
+
+        setUploadingImages(true);
+        try {
+            const token = localStorage.getItem('adminToken');
+            const uploadData = new FormData();
+            uploadData.append('images', file);
+            const response = await axios.post(api.products.uploadImages(), uploadData, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const url = response.data.imageUrls[0];
+            setFormData(prev => ({
+                ...prev,
+                websiteImageURL: isAbsoluteUrl(url) ? url : `${
+                    getImageBaseUrl()
+                }${url}`
+            }));
+        } catch (error) {
+            console.error('Error uploading website image:', error);
+            alert('Failed to upload website image: ' + (
+                error.response ?. data ?. error || error.message
+            ));
+        } finally {
+            setUploadingImages(false);
+            event.target.value = '';
         }
     };
 
@@ -425,6 +465,13 @@ export default function ProductManagement() {
                                         product.featured && (
                                             <span className="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">
                                                 Featured
+                                            </span>
+                                        )
+                                    }
+                                        {
+                                        product.showOnWebsite === false && (
+                                            <span className="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full">
+                                                Not on website
                                             </span>
                                         )
                                     } </div>
@@ -773,6 +820,62 @@ export default function ProductManagement() {
                                         Featured Product
                                     </label>
                                 </div>
+
+                                <div className="border-t pt-4 space-y-3">
+                                    <div className="flex items-center">
+                                        <input type="checkbox" id="showOnWebsite"
+                                            checked={
+                                                formData.showOnWebsite
+                                            }
+                                            onChange={
+                                                (e) => setFormData({
+                                                    ...formData,
+                                                    showOnWebsite: e.target.checked
+                                                })
+                                            }
+                                            className="h-4 w-4 text-yellow-600 focus:ring-yellow-500 border-gray-300 rounded"/>
+                                        <label htmlFor="showOnWebsite" className="ml-2 block text-sm text-gray-900">
+                                            Show on Website (untick for inventory-only products)
+                                        </label>
+                                    </div>
+
+                                    {
+                                    formData.showOnWebsite && (
+                                        <div>
+                                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                                Website Image (optional, clean photo for customers)
+                                            </label>
+                                            <input type="file" accept="image/*"
+                                                onChange={handleWebsiteImageUpload}
+                                                disabled={uploadingImages}
+                                                className="w-full text-sm"/>
+                                            {
+                                            formData.websiteImageURL && (
+                                                <div className="mt-2 flex items-center gap-3">
+                                                    <img src={
+                                                            formData.websiteImageURL
+                                                        }
+                                                        alt="Website preview"
+                                                        className="h-16 w-16 object-cover rounded border"/>
+                                                    <button type="button"
+                                                        onClick={
+                                                            () => setFormData({
+                                                                ...formData,
+                                                                websiteImageURL: ''
+                                                            })
+                                                        }
+                                                        className="text-sm text-red-600 hover:underline">
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            )
+                                        }
+                                            <p className="text-xs text-gray-500 mt-1">
+                                                If empty, the website uses the main product image.
+                                            </p>
+                                        </div>
+                                    )
+                                } </div>
 
                                 <div className="flex space-x-4 pt-4">
                                     <button type="submit" className="flex-1 bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors">

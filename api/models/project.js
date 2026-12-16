@@ -37,6 +37,14 @@ const productSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    showOnWebsite: {
+        type: Boolean,
+        default: true
+    },
+    websiteImageURL: {
+        type: String,
+        default: ''
+    },
     productLinks: {
         type: [String],
         default: []
