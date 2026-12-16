@@ -8,6 +8,12 @@ export default function AboutPage() {
     { parameter: "Protein (g)", per100g: "18.22", perServing: "1.82" }
   ];
 
+  const teamMembers = [
+    { name: "Hamza Arif Khan", position: "Managing Director", image: "/team/hamza-arif-khan.jpg" },
+    { name: "Rana Awais Yaqoob", position: "Business Developer Executive", image: "/team/rana-awais-yaqoob.jpg" },
+    { name: "Sehar Awais", position: "Social Media Lead", image: "/team/sehar-awais.jpg" }
+  ];
+
   const values = [
     {
       icon: "🏺",
@@ -69,6 +75,10 @@ export default function AboutPage() {
                 with a simple mission: to bring authentic Pakistani nimko and snacks to every household.
                 Our signature product, Mann-o-Salva, is a premium nimko mix made with traditional recipes
                 and quality ingredients.
+              </p>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                <span className="font-semibold text-gray-900">SALT</span> stands for{' '}
+                <span className="font-semibold text-yellow-600">Seith Awais Laziz Taste</span>.
               </p>
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
                 Our journey has been driven by a commitment to quality, authenticity, and customer 
@@ -184,6 +194,43 @@ export default function AboutPage() {
                 Store in a cool &amp; dry place, away from sunlight.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4 animate-fade-in-up">Meet Our Team</h2>
+            <div className="w-24 h-1 bg-yellow-500 mx-auto rounded-full animate-fade-in-up" style={{ animationDelay: '0.3s' }}></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {teamMembers.map((member, index) => (
+              <div
+                key={member.name}
+                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="relative h-72 bg-yellow-100 flex items-center justify-center">
+                  {/* Initials show until the photo is added to public/team */}
+                  <span className="text-5xl font-bold text-yellow-700">
+                    {member.name.split(' ').map((part) => part[0]).join('')}
+                  </span>
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  />
+                </div>
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-semibold text-gray-900">{member.name}</h3>
+                  <p className="text-yellow-600 mt-1">{member.position}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
